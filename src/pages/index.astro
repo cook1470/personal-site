@@ -1,65 +1,99 @@
 ---
-// 遊戲外殼：一個畫面，像素世界常駐，分頁覆蓋在上。規格見 .agent/features/game_shell.md
-import PixelWorld from '../components/shell/PixelWorld.astro';
-import MainMenu from '../components/shell/MainMenu.astro';
-import WorksPanel from '../components/shell/WorksPanel.astro';
-import ArtPanel from '../components/shell/ArtPanel.astro';
-import DocsPanel from '../components/shell/DocsPanel.astro';
-import AboutPanel from '../components/shell/AboutPanel.astro';
-import { articles, mcMaps } from '../data/site';
+import { WORKS, TEXTS, BRICKS, LINKS, ABOUT, SEO } from '../home/data.js';
+import { wide } from '../home/hand.js';
+import Hand from '../home/Hand.astro';
+import Btn from '../home/Btn.astro';
+import Photo from '../home/Photo.astro';
+import '../home/home.css';
+
+const TOP = WORKS.slice(0, 3);
+const R = [-1.6, 1.1, -.8, 1.4, -1.2, 1.7], Y = [0, 14, -4, 6, -8, 10];
+const img = new URL(SEO.image, SEO.url).href;
+const ld = {
+  '@context': 'https://schema.org', '@graph': [
+    { '@type': 'WebSite', '@id': SEO.url + '#site', url: SEO.url, name: '酷可', inLanguage: 'zh-Hant', publisher: { '@id': SEO.url + '#me' } },
+    { '@type': 'Person', '@id': SEO.url + '#me', name: '酷可', alternateName: ['cook', 'cook1470'], url: SEO.url, image: img, sameAs: LINKS.map(l => l[1]) },
+    { '@type': 'ItemList', itemListElement: WORKS.map((w, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'VideoGame', name: w.name, url: w.url, genre: w.kind, author: { '@id': SEO.url + '#me' } } })) },
+  ],
+};
 ---
-
+<!doctype html>
 <html lang="zh-Hant">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" href="/favicon-180.png" />
-    <title>酷可 cook — 遊戲開發與繪畫</title>
-    <meta name="description" content="酷可(cook)的作品檔案庫：遊戲、引擎、工具與畫。" />
-  </head>
-  <body>
-    <PixelWorld />
-    <MainMenu />
-
-    <WorksPanel />
-    <ArtPanel />
-    <DocsPanel id="docs" title="文" sub="ARTICLES" docs={articles} />
-    <DocsPanel id="maps" title="磚" sub="MINECRAFT" docs={mcMaps} />
-    <AboutPanel />
-
-    <script src="../scripts/shell.ts"></script>
-  </body>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{SEO.title}</title>
+  <meta name="description" content={SEO.description} />
+  <link rel="canonical" href={SEO.url} />
+  <meta property="og:type" content="website" /><meta property="og:locale" content="zh_TW" /><meta property="og:site_name" content="酷可" />
+  <meta property="og:url" content={SEO.url} /><meta property="og:title" content={SEO.title} /><meta property="og:description" content={SEO.description} />
+  <meta property="og:image" content={img} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#2b2f42" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" /><link rel="icon" href="/home/icon-192.png" type="image/png" sizes="192x192" /><link rel="apple-touch-icon" href="/home/icon-180.png" />
+  <link rel="preload" href="/home/mk.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/home/n500.woff2" as="font" type="font/woff2" crossorigin />
+  <script is:inline>document.documentElement.classList.add('js')</script>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />
+</head>
+<body>
+<header class="top" id="top">
+  <div class="film">{TOP.map((w, i) => <div class:list={['fr', { on: i === 0 }]}><Photo work={w} band video lazy={i > 0} /></div>)}</div>
+  <a class="mark" href="#me"><img src="/home/cook_s.webp" alt="Cook." width="431" height="375" /></a>
+  {TOP.map((w, i) => (
+    <div class="bill" hidden={i > 0}>
+      <i class="ply"></i>
+      <div class="pp"><i class="st"></i><p class="row"><span>{w.year}</span><span>{w.kind}</span></p><h2 class="big" style={`--n:${wide(w.name)}`}><Hand text={w.name} line /></h2></div>
+      <Btn text="開始玩" href={w.url} aria-label={`開始玩 ${w.name}`} />
+    </div>
+  ))}
+  <div class="orders" role="group" aria-label="推薦的作品">{TOP.map((w, i) => <button type="button" class:list={['ord', { on: i === 0 }]} aria-label={w.name} aria-pressed={i === 0 ? 'true' : 'false'}><i class="st"></i><Photo work={w} /></button>)}</div>
+</header>
+<main>
+<section class="me" id="me">
+  <img class="face" src="/home/me.webp" alt="酷可的頭像" width="431" height="553" loading="lazy" />
+  <div class="who">
+    <p class="hi" id="hi"><Hand text="早安、午安、晚上好。" /></p>
+    <template id="hi-t">{['早安。', '午安。', '晚上好。'].map(t => <span><Hand text={t} /></span>)}</template>
+    <h1><Hand text="酷可" line /></h1>
+    <p class="about">{ABOUT}</p>
+    <nav class="keys" aria-label="酷可的其他地方">{LINKS.map(l => <Btn text={l[0]} href={l[1]} small />)}</nav>
+  </div>
+</section>
+<section class="works" id="works">
+  <h2 class="sr">作品</h2>
+  <div class="board">{WORKS.map((w, i) => (
+    <a class="card pp" href={w.url} target="_blank" rel="noopener" data-w={i} style={`--r:${R[i % 6]}deg;--y:${Y[i % 6]}px`}>
+      <i class="st"></i><Photo work={w} />
+      <h3 class="nm" style={`--n:${wide(w.name)}`}><Hand text={w.name} line /></h3>
+      <span class="row"><span>{w.year}</span><span>{w.kind}</span></span>
+    </a>
+  ))}</div>
+</section>
+<section class="slips"><div class="two">
+  {[['文章', TEXTS], ['Minecraft', BRICKS]].map(([h, list]) => (
+    <div class="slip pp"><h2><Hand text={h} line /></h2><ul>{list.map(t => <li><a href={t.url} target="_blank" rel="noopener"><span>{t.year}</span><b class="hw">{t.name}</b><small>{t.at}</small></a></li>)}</ul></div>
+  ))}
+</div></section>
+</main>
+<footer class="foot"><div class="last">
+  <img class="sign" src="/home/cook_n.webp" alt="Cook." width="371" height="320" loading="lazy" />
+  <nav aria-label="連結">{LINKS.map(l => <a href={l[1]} target="_blank" rel="noopener">{l[0]}</a>)}</nav>
+  <p>© <span id="year">{new Date().getFullYear()}</span> 酷可</p>
+  <Btn text="回到最上面" href="#top" small />
+</div></footer>
+<dialog id="rc" aria-labelledby="rc-h"><div class="roll pp" id="roll"></div></dialog>
+{WORKS.map((w, i) => (
+  <template id={`w${i}`}>
+    <h2 id="rc-h" style={`--n:${wide(w.name)}`}><Hand text={w.name} line /></h2>
+    <Photo work={w} video />
+    <dl>
+      <div><dt>類型</dt><dd><Hand text={w.kind} /></dd></div>
+      <div class="sig"><dt>年份</dt><dd class="half"><Hand text={w.year} /></dd><dt>經手人</dt><dd><img src="/home/cook_n.webp" alt="Cook." width="371" height="320" /></dd></div>
+      <div><dt>在哪玩</dt><dd><Hand text={w.at} /></dd></div>
+      <div><dt>備註</dt><dd><Hand text={w.say} /></dd></div>
+    </dl>
+    <div class="do"><Btn text="開始玩" href={w.url} /><Btn text="收起來" small type="button" data-shut /></div>
+  </template>
+))}
+<script src="../home/home.client.js"></script>
+</body>
 </html>
-
-<style is:global>
-  * {
-    box-sizing: border-box;
-  }
-  html,
-  body {
-    height: 100%;
-    overflow: hidden;
-    margin: 0;
-    background: #0c0c0e;
-  }
-  body {
-    font-family: 'Noto Sans TC', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    color: #e8e4dc;
-    -webkit-font-smoothing: antialiased;
-  }
-  ::selection {
-    background: #e8b463;
-    color: #14100a;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-delay: 0ms !important;
-      transition-duration: 0.01ms !important;
-    }
-  }
-</style>

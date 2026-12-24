@@ -1,0 +1,7 @@
+---
+/* 按鈕：一疊釘起來的單子。small 是次要的白色，不寫就是主要的橘色。全站只有這兩種 */
+const { text, small = false, href, ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+const out = href && href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {};
+---
+<Tag class:list={['tk', small ? 'two2' : 'go']} href={href} {...out} {...rest}><i class="y y1"></i><i class="y y2"></i><b><span class="hw">{text}</span></b><i class="s"></i></Tag>

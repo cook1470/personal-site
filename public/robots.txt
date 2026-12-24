@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cook1470.com/sitemap.xml

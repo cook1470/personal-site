@@ -1,0 +1,7 @@
+---
+/* 手寫字。line：加麥克筆底線，標題用 */
+import { hand } from './hand.js';
+const { text, line = false, k = line ? 1 : .7 } = Astro.props;
+const html = `<span class="hw" aria-hidden="true">${hand(text, k)}</span>`;
+---
+<span class={line ? 'ul' : undefined} set:html={html} /><span class="sr">{text}</span>

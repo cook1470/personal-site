@@ -1,0 +1,9 @@
+---
+/* 作品的圖。band：大橫幅用，不加印刷網點，手機換成直式 */
+const { work: w, band = false, lazy = true, video = false } = Astro.props;
+const [x, y, z] = w.look.split(' ');
+const still = band && w.video ? w.video.replace('.mp4', '.webp') : w.pic;
+const style = band && w.video ? undefined : `object-position:${x} ${y};transform:scale(${z});transform-origin:${x} ${y}`;
+const data = video && w.video ? { 'data-h': `/home/${w.video}`, 'data-v': band && w.tall ? `/home/${w.tall}` : undefined } : {};
+---
+<span class={band ? 'lay' : 'ph'} {...data}><picture>{band && w.tall && <source media="(max-aspect-ratio:4/5)" srcset={`/home/${w.tall.replace('.mp4', '.webp')}`} />}<img src={`/home/${still}`} alt="" width="1200" height="800" style={style} loading={lazy ? 'lazy' : undefined} fetchpriority={lazy ? undefined : 'high'} decoding="async" /></picture></span>
