@@ -6,7 +6,7 @@
      video 橫式影片，tall 直式影片（手機用）。沒有影片就不用寫。影片要有同檔名的 .webp 第一格
    前三款會出現在最上面的大橫幅。加新作品就多加一行，版面會自己排。 */
 export const WORKS = [
-  { name: '總之先找到鹿再說', year: 2026, kind: '聖誕小遊戲', say: '你有看到我的鹿嗎？', at: 'christmas2026.cook1470.com', url: 'https://christmas2026.cook1470.com/',
+  { name: '總之先找到鹿再說', year: 2026, kind: '聖誕小遊戲', say: '你有看到我的鹿嗎？', at: 'christmas2026.cook1470.com', url: 'https://christmas2026.cook1470.com/?from=web',
     pic: 'deer_pic.webp', look: '66% 50% 1', video: 'deer_h.mp4', tall: 'deer_v.mp4' },
   { name: '深夜怪食堂', year: 2026, kind: '怪物餐廳經營', say: '可不要被吃掉了。', at: '網頁、Windows、Mac', url: 'https://midnight-monster-diner.cook1470.com',
     pic: 'diner1.webp', look: '58% 50% 1', video: 'diner_h.mp4', tall: 'diner_v.mp4' },
