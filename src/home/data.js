@@ -15,9 +15,9 @@ export const WORKS = [
   { name: 'Ryvexia II', year: 2026, kind: '音樂遊戲', say: '我也沒想到這麼快就有第二代了。', at: 'Gamelet', url: 'https://ryvexia2.gamelet.online/',
     pic: 'ryv.webp', look: '78% 100% 2.3' },
   { name: 'Dunjo', year: 2023, kind: '平台跳躍', say: '最酷的是玩家居然可以自製關卡！', at: 'Gamelet', url: 'https://dunjo.gamelet.online/',
-    pic: 'dunjo.webp', look: '100% 70% 1.62' },
+    pic: 'dunjo_play.webp', look: '50% 50% 1' },
   { name: '五十音 BINGO', year: 2025, kind: '日文小品', say: '連線之前，先認得它們。', at: 'Gamelet', url: 'https://gojuuonbingo.gamelet.online/',
-    pic: 'goj.webp', look: '86% 14% 2.15' },
+    pic: 'goj_play.webp', look: '50% 50% 1' },
 ];
 export const TEXTS = [
   { year: 2025, name: '用 PixiJS 寫遊戲！', at: 'iThome 鐵人賽', url: 'https://ithelp.ithome.com.tw/users/20152368/ironman/8417' },
