@@ -10,7 +10,7 @@ export const WORKS = [
     pic: 'deer_pic.webp', look: '66% 50% 1', video: 'deer_h.mp4', tall: 'deer_v.mp4' },
   { name: '深夜怪食堂', year: 2026, kind: '怪物餐廳經營', say: '可不要被吃掉了。', at: '網頁、Windows、Mac', url: 'https://midnight-monster-diner.cook1470.com',
     pic: 'diner1.webp', look: '58% 50% 1', video: 'diner_h.mp4', tall: 'diner_v.mp4' },
-  { name: '酷可的光暈戰記', year: 2026, kind: '光暈戰記同人', say: '多人合作殭屍生存、塔防、料理。', at: 'Gamelet', url: 'https://cooktwgame.gamelet.online/',
+  { name: '酷可的光暈同人陣', year: 2026, kind: '光暈戰記同人', say: '多人合作殭屍生存、塔防、料理。', at: 'Gamelet', url: 'https://cooktwgame.gamelet.online/',
     pic: 'kitchen.webp', look: '62% 100% 1.52' },
   { name: 'Ryvexia II', year: 2026, kind: '音樂遊戲', say: '我也沒想到這麼快就有第二代了。', at: 'Gamelet', url: 'https://ryvexia2.gamelet.online/',
     pic: 'ryv.webp', look: '78% 100% 2.3' },
