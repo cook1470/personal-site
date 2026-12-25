@@ -144,6 +144,6 @@ body{font-size:17px}
 .works{padding:66px var(--g) 80px}.board{grid-template-columns:minmax(0,1fr);gap:40px}.card .nm{font-size:min(calc(74vw/var(--n)),34px)}
 .slips{padding:70px var(--g) 76px}.two{grid-template-columns:minmax(0,1fr);gap:44px}.slip{padding:18px 20px 24px}
 
-.roll{padding:16px 18px 18px}.roll dt{width:78px}.roll dd{font-size:20px}
+.roll{padding:16px 18px 18px}.roll dt{width:78px}.roll dd{font-size:20px}.roll dd[style]{font-size:min(20px,calc((100vw - 166px)/var(--len)/.56))}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}

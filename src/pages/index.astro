@@ -88,7 +88,7 @@ const ld = {
     <dl>
       <div><dt>類型</dt><dd><Hand text={w.kind} /></dd></div>
       <div class="sig"><dt>年份</dt><dd class="half"><Hand text={w.year} /></dd><dt>經手人</dt><dd><img src="/home/cook_n.webp" alt="Cook." width="371" height="320" /></dd></div>
-      <div><dt>在哪玩</dt><dd><Hand text={w.at} /></dd></div>
+      <div><dt>在哪玩</dt><dd style={w.at.includes('.') ? `--len:${w.at.length}` : undefined}><Hand text={w.at} /></dd></div>
       <div><dt>備註</dt><dd><Hand text={w.say} /></dd></div>
     </dl>
     <div class="do"><Btn text="開始玩" href={w.url} /><Btn text="收起來" small type="button" data-shut /></div>
