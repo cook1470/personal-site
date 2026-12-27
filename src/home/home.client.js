@@ -8,6 +8,9 @@ const h = new Date().getHours();
 $('#hi').innerHTML = $('#hi-t').content.children[h >= 5 && h < 11 ? 0 : h >= 11 && h < 18 ? 1 : 2].innerHTML;
 $('#year').textContent = new Date().getFullYear();
 
+/* 選過語言就記住，下次直接打網址也是那個語言。中鍵開新分頁也算 */
+for (const n of ['click', 'auxclick']) $('.lang').addEventListener(n, e => { const a = e.target.closest('[data-l]'); if (a) try { localStorage.setItem('cook-lang', a.dataset.l); } catch (x) {} });
+
 /* 影片：輪到、而且看得到才下載。放得出來才蓋上去，不然就留著底下那張圖 */
 const run = box => {
   if (!box || !box.dataset.h || calm || save) return;
@@ -43,17 +46,27 @@ if (window.IntersectionObserver) new IntersectionObserver(e => { seen = e[0].isI
 
 /* 點作品：拿出那一張單子 */
 const rc = $('#rc'), roll = $('#roll'); let from = null;
-const shut = () => {
-  if (!rc.open || rc.classList.contains('bye')) return; rc.classList.add('bye');
-  setTimeout(() => { rc.close(); rc.classList.remove('bye'); if (from) from.classList.remove('gone'); roll.replaceChildren(); }, calm ? 0 : 250);
+const rip = (d, done) => {
+  if (!d.open || d.classList.contains('bye')) return; d.classList.add('bye');
+  setTimeout(() => { d.close(); d.classList.remove('bye'); if (done) done(); }, calm ? 0 : 250);
 };
+const leave = (d, shut) => { d.addEventListener('cancel', e => { e.preventDefault(); shut(); }); d.addEventListener('click', e => { if (e.target === d) shut(); }); };
+const shut = () => rip(rc, () => { if (from) from.classList.remove('gone'); roll.replaceChildren(); });
 if (rc.showModal) $$('.card').forEach(c => c.addEventListener('click', e => {
   if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); from = c;
   roll.replaceChildren($('#w' + c.dataset.w).content.cloneNode(true)); rc.showModal(); c.classList.add('gone'); run($('.ph', roll));
   $('[data-shut]', roll).addEventListener('click', () => setTimeout(shut, calm ? 0 : 130));
 }));
-rc.addEventListener('cancel', e => { e.preventDefault(); shut(); });
-rc.addEventListener('click', e => { if (e.target === rc) shut(); });
+leave(rc, shut);
+
+/* 請喝珍奶：打開小單子自己選。沒有這支程式的時候，#pay 靠樣式打開 */
+const pay = $('#pay');
+if (pay && pay.showModal) {
+  const bye = () => rip(pay); leave(pay, bye);
+  $$('[href="#pay"]').forEach(a => a.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); pay.showModal(); }));
+  $('[data-shut]', pay).addEventListener('click', e => { e.preventDefault(); setTimeout(bye, calm ? 0 : 130); });
+  if (location.hash === '#pay') pay.showModal();
+}
 
 /* 按鈕：放開以後撕走一張。鍵盤按的時候也看得到壓下去 */
 document.addEventListener('click', e => {
