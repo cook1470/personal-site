@@ -7,6 +7,10 @@
    前三款會出現在最上面的大橫幅。加新作品就多加一行，版面會自己排。
    en、ja 是英文和日文，寫跟中文不一樣的就好，沒寫的會直接用中文。裡面的 | 是可以換行的地方，畫面上看不到。 */
 export const WORKS = [
+  { name: '這是 CPR 嗎？', year: 2026, kind: '十秒小遊戲', say: '有沒有人會 CPR？', at: 'is-this-cpr.cook1470.com', url: 'https://is-this-cpr.cook1470.com/?from=web',
+    pic: 'cpr_pic.webp', look: '50% 50% 1', video: 'cpr_h.mp4', tall: 'cpr_v.mp4',
+    en: { name: 'Is This CPR?', kind: 'Ten-second game', say: 'Does anyone know CPR?', url: 'https://is-this-cpr.cook1470.com/?from=web&lang=en' },
+    ja: { name: 'これって |CPR？', kind: 'ドタバタ|ミニゲーム', say: 'CPRできる人、|いませんか？', url: 'https://is-this-cpr.cook1470.com/?from=web&lang=ja' } },
   { name: '總之先找到鹿再說', year: 2026, kind: '聖誕小遊戲', say: '你有看到我的鹿嗎？', at: 'christmas2026.cook1470.com', url: 'https://christmas2026.cook1470.com/?from=web',
     pic: 'deer_pic.webp', look: '66% 50% 1', video: 'deer_h.mp4', tall: 'deer_v.mp4',
     en: { name: 'Deer First, |Questions Later', kind: 'Small Christmas game', say: 'Have you seen my deer?', url: 'https://christmas2026.cook1470.com/?from=web&lang=en' },
